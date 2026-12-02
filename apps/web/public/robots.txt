@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://therelationshiplab.co/sitemap.xml

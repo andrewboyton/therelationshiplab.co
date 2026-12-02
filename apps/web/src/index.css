@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: "Archivo", sans-serif;
+  background-color: #faf8f6;
+  color: #232c34;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings carry the "art" side — a distinctive serif.
+   Body / UI carry the "science" side — a clean sans. */
+.font-display {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.font-serif-accent {
+  font-family: "Source Serif 4", Georgia, serif;
+}
+
+.font-mono-rl {
+  font-family: "Archivo", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+  ---break---
+*/
+
+@layer base {
+  :root {
+    --background: 40 33% 97%;
+    --foreground: 210 20% 17%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 20% 17%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 20% 17%;
+    --primary: 333 82% 54%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 205 30% 94%;
+    --secondary-foreground: 205 60% 30%;
+    --muted: 210 16% 95%;
+    --muted-foreground: 210 6% 42%;
+    --accent: 333 82% 96%;
+    --accent-foreground: 333 82% 34%;
+    --destructive: 351 85% 57%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 14% 88%;
+    --input: 210 14% 86%;
+    --ring: 333 82% 54%;
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 333 82% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 333 82% 54%;
+  }
+  .dark {
+    --background: 210 22% 11%;
+    --foreground: 0 0% 98%;
+    --card: 210 20% 14%;
+    --card-foreground: 0 0% 98%;
+    --popover: 210 20% 14%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 333 82% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 12% 20%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 210 12% 20%;
+    --muted-foreground: 210 5% 64.9%;
+    --accent: 210 12% 22%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 351 70% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 10% 22%;
+    --input: 210 10% 22%;
+    --ring: 333 82% 60%;
+    --sidebar-background: 210 18% 13%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 333 82% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 12% 20%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 210 10% 22%;
+    --sidebar-ring: 333 82% 60%;
+  }
+}
+
+@layer components {
+  /* Consistent section rhythm */
+  .section {
+    @apply py-20 md:py-28;
+  }
+
+  /* Eyebrow / kicker label */
+  .eyebrow {
+    @apply font-sans text-xs font-bold uppercase tracking-[0.22em];
+  }
+
+  /* Buttons — shared across every page */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-pink;
+  }
+  .btn-primary {
+    @apply btn min-h-[48px] bg-brand-pink px-7 py-3 text-sm text-white hover:bg-brand-pink/90;
+  }
+  .btn-secondary {
+    @apply btn min-h-[48px] bg-brand-ink px-7 py-3 text-sm text-white hover:bg-brand-deep;
+  }
+  .btn-outline {
+    @apply btn min-h-[48px] border border-brand-ink/20 bg-transparent px-7 py-3 text-sm text-brand-ink hover:border-brand-ink hover:bg-brand-ink hover:text-white;
+  }
+  .btn-ghost {
+    @apply btn min-h-[44px] px-4 py-2 text-sm font-semibold text-brand-ink/80 hover:text-brand-pink;
+  }
+
+  /* Card surface */
+  .card-rl {
+    @apply rounded-lg border border-brand-silver/40 bg-white p-6 shadow-[0_1px_2px_rgba(35,44,52,0.04)];
+  }
+
+  /* Body copy measure */
+  .prose-rl {
+    @apply max-w-[68ch] text-base leading-relaxed text-brand-ink/75;
+  }
+  .prose-rl p + p {
+    @apply mt-4;
+  }
+}
